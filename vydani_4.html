@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jakeš Group — Newsletter #4</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1a2744;--blue:#1e5ac8;--cobalt:#2563eb;--sky:#4fa3e3;--light:#f0f4fb;--white:#ffffff;--gold:#e8c84a;--text:#1a2744;--muted:#6b7fa3}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+.hero{min-height:100vh;background:linear-gradient(135deg,#0b1528 0%,#1a2744 40%,#1e4080 70%,#2563eb 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:60px 40px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 20%,rgba(37,99,235,0.25) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 20% 80%,rgba(79,163,227,0.15) 0%,transparent 60%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;animation:gridDrift 20s linear infinite}
+@keyframes gridDrift{0%{transform:translateY(0)}100%{transform:translateY(60px)}}
+.hero-tag{position:relative;font-size:0.7rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--sky);background:rgba(79,163,227,0.12);border:1px solid rgba(79,163,227,0.3);padding:6px 18px;border-radius:100px;margin-bottom:32px;animation:fadeUp 0.8s ease both}
+.hero-issue{position:relative;font-family:'Playfair Display',serif;font-size:clamp(3.5rem,10vw,8rem);font-weight:900;line-height:0.9;text-align:center;color:var(--white);animation:fadeUp 0.8s 0.15s ease both;text-shadow:0 0 80px rgba(37,99,235,0.5)}
+.hero-issue span{color:var(--cobalt);font-style:italic}
+.hero-subtitle{position:relative;font-size:1rem;font-weight:300;color:rgba(255,255,255,0.55);letter-spacing:0.08em;margin-top:20px;text-align:center;animation:fadeUp 0.8s 0.3s ease both}
+.hero-divider{position:relative;width:60px;height:2px;background:linear-gradient(90deg,var(--cobalt),var(--sky));margin:36px auto;animation:fadeUp 0.8s 0.45s ease both}
+.hero-intro{position:relative;max-width:560px;text-align:center;font-size:1.05rem;font-weight:300;line-height:1.8;color:rgba(255,255,255,0.75);animation:fadeUp 0.8s 0.6s ease both}
+.scroll-cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeUp 1s 1.2s ease both;opacity:0.5}
+.scroll-cue span{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sky)}
+.scroll-arrow{width:20px;height:20px;border-right:2px solid var(--sky);border-bottom:2px solid var(--sky);transform:rotate(45deg);animation:bounce 1.4s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(6px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.section{padding:100px 40px;position:relative;overflow:hidden}
+.section-inner{max-width:1000px;margin:0 auto}
+.section-label{font-size:0.65rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--sky);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.section-label::before{content:'';display:inline-block;width:30px;height:1px;background:var(--sky)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}.reveal-delay-2{transition-delay:0.2s}.reveal-delay-3{transition-delay:0.3s}.reveal-delay-4{transition-delay:0.4s}
+.big-headline{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:700;line-height:1.1;color:var(--white);margin-bottom:24px}
+.big-headline em{font-style:italic;color:var(--sky)}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:48px}
+.news-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:32px 28px;position:relative;overflow:hidden;transition:transform 0.3s ease,border-color 0.3s ease,box-shadow 0.3s ease}
+.news-card:hover{transform:translateY(-6px);border-color:rgba(37,99,235,0.4);box-shadow:0 20px 60px rgba(37,99,235,0.15)}
+.news-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cobalt),var(--sky));opacity:0;transition:opacity 0.3s ease}
+.news-card:hover::before{opacity:1}
+.news-card-icon{font-size:2rem;margin-bottom:18px}
+.news-card h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:12px;color:var(--white)}
+.news-card p{font-size:0.9rem;line-height:1.7;color:rgba(255,255,255,0.6)}
+.section-dark{background:linear-gradient(180deg,#0b1528 0%,#111e38 100%)}
+.section-light{background:#f0f4fb;color:var(--navy)}
+.section-light .big-headline{color:var(--navy)}
+.section-light p{color:#4a5a7a}
+.section-light .section-label{color:var(--blue)}
+.section-light .section-label::before{background:var(--blue)}
+.klok-hero{background:linear-gradient(135deg,#0b1528 0%,#1a3a6e 50%,#1e5ac8 100%);padding:100px 40px;position:relative;overflow:hidden}
+.klok-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(37,99,235,0.2) 0%,transparent 70%)}
+.klok-big-number{font-family:'Playfair Display',serif;font-size:clamp(5rem,18vw,14rem);font-weight:900;line-height:0.85;color:transparent;-webkit-text-stroke:2px rgba(37,99,235,0.4);position:absolute;right:-20px;top:50%;transform:translateY(-50%);pointer-events:none;user-select:none}
+.klok-content{position:relative;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:700px){.klok-content{grid-template-columns:1fr}.klok-big-number{display:none}}
+.klok-stat{display:inline-flex;align-items:baseline;gap:8px;background:linear-gradient(135deg,var(--cobalt),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;margin:16px 0}
+.numbers-strip{background:linear-gradient(90deg,var(--cobalt) 0%,var(--sky) 100%);padding:60px 40px}
+.numbers-row{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:40px;text-align:center}
+.number-item h2{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--white)}
+.number-item p{font-size:0.8rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-top:6px}
+.promo-row{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+@media(max-width:700px){.promo-row{grid-template-columns:1fr}}
+.promo-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:36px;position:relative;overflow:hidden}
+.promo-card::after{content:'';position:absolute;bottom:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(37,99,235,0.08)}
+.promo-card h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:12px}
+.promo-card p{font-size:0.9rem;color:rgba(255,255,255,0.55);line-height:1.7}
+.tag-pill{display:inline-block;padding:4px 12px;border-radius:100px;font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px}
+.tag-blue{background:rgba(37,99,235,0.2);color:var(--sky)}.tag-green{background:rgba(74,232,150,0.15);color:#4ae896}.tag-gold{background:rgba(232,200,74,0.15);color:var(--gold)}
+.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(232,200,74,0.12);border:1px solid rgba(232,200,74,0.3);color:var(--gold);padding:8px 18px;border-radius:100px;font-size:0.8rem;font-weight:500;letter-spacing:0.08em}
+.quote-section{padding:80px 0 0;background:transparent;text-align:center}
+.quote-mark{font-family:'Playfair Display',serif;font-size:8rem;line-height:0.5;color:rgba(37,99,235,0.2);margin-bottom:20px;display:block;user-select:none}
+.quote-text{position:relative;max-width:680px;margin:0 auto;font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-style:italic;line-height:1.5;color:rgba(255,255,255,0.9)}
+.quote-attr{margin-top:24px;font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sky)}
+.section-light .quote-text{color:var(--navy)}
+.section-light .quote-attr{color:var(--blue)}
+.footer{background:#080f1e;padding:60px 40px;text-align:center;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--white);letter-spacing:0.05em;margin-bottom:8px}
+.footer-logo span{color:var(--cobalt)}
+.footer p{font-size:0.8rem;color:rgba(255,255,255,0.3);margin-top:6px;line-height:1.8}
+.footer-sig{margin-top:32px;font-size:0.95rem;color:rgba(255,255,255,0.5);font-style:italic}
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cobalt),var(--sky));z-index:999;width:0%;transition:width 0.1s linear}
+.back-top{position:fixed;bottom:32px;right:32px;width:44px;height:44px;background:var(--cobalt);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 0.3s ease,transform 0.3s ease;box-shadow:0 4px 20px rgba(37,99,235,0.4);z-index:998}
+.back-top.show{opacity:1;pointer-events:all}
+.back-top:hover{transform:translateY(-3px)}
+.back-top svg{width:18px;height:18px;stroke:white;fill:none;stroke-width:2.5}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="prog"></div>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Interní newsletter &middot; Jakeš Group</div>
+  <div class="hero-issue">Vydání<br><span>#04</span></div>
+  <div class="hero-subtitle">Léto 2026</div>
+  <div class="hero-divider"></div>
+  <p class="hero-intro">Gratulujeme všem, kteří i tento rozpálený týden našli odvahu dorazit do kanceláře. Léto je tu — poznáte to podle toho, že skoro každý klient má teď na telefonu „mimo kancelář do konce srpna" a cesta k tiskárně se rovná extrémnímu kardiu.</p>
+  <div class="scroll-cue"><span>Scroll</span><div class="scroll-arrow"></div></div>
+</section>
+
+<div class="numbers-strip reveal">
+  <div class="numbers-row">
+    <div class="number-item reveal reveal-delay-1"><h2>1</h2><p>Nová posila na recepci</p></div>
+    <div class="number-item reveal reveal-delay-2"><h2>0</h2><p>Ztracených v tramvaji na teambuildingu</p></div>
+    <div class="number-item reveal reveal-delay-3"><h2>✓</h2><p>Financování schváleno (Sparkasse)</p></div>
+    <div class="number-item reveal reveal-delay-4"><h2>100%</h2><p>Plný plyn na Vinařské</p></div>
+  </div>
+</div>
+
+<section class="section section-dark">
+  <div class="section-inner">
+    <div class="section-label reveal">Co nového</div>
+    <h2 class="big-headline reveal reveal-delay-1">Nová tvář na recepci —<br><em>a jedna se stěhuje dál</em></h2>
+    <p class="reveal reveal-delay-2" style="color:rgba(255,255,255,0.6);font-size:0.95rem;line-height:1.8;max-width:600px;">Léto s sebou nese nejen vedra, ale i pár personálních novinek. Podívejte se, co se u nás událo za poslední týdny.</p>
+    <div class="news-grid">
+      <div class="news-card reveal reveal-delay-1"><div class="news-card-icon">🙌</div><h3>Matěj je prostě třída!</h3><p>Máme mezi sebou nového brigádníka na recepci. Matěj tu minulý týden odsloužil svůj první pracovní blok a zapadl na jedničku — veřejná pochvala je na místě.</p></div>
+      <div class="news-card reveal reveal-delay-2"><div class="news-card-icon">🚋</div><h3>Přežili jsme teambuilding!</h3><p>Nejdůležitější zpráva dne: všichni to přežili ve zdraví. Nikdo se neztratil mezi Dělnickou a Trojskou, nikdo neskočil do vypuštěného kanálu. Díky všem za skvělou atmosféru!</p></div>
+      <div class="news-card reveal reveal-delay-3"><div class="news-card-icon">🔄</div><h3>Velká recepční rošáda</h3><p>Hanka Obrusníková se přesouvá čím dál víc do marketingu, kde na ni čekají nové výzvy. Na recepci se teď bude střídat s Matějem. Hodně štěstí v nové roli, Hani!</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="section-inner">
+    <div class="section-label reveal">Prázdninová výzva</div>
+    <h2 class="big-headline reveal reveal-delay-1">Neváhej a foť —<br><em>soutěž stále běží</em></h2>
+    <p class="reveal reveal-delay-2" style="line-height:1.8;max-width:600px;">Ať se válíte na pláži, lezete po horách, nebo jen vtipně relaxujete na chalupě — vaše prázdninové úlovky patří do naší velké fotosoutěže.</p>
+    <div class="promo-row">
+      <div class="promo-card reveal reveal-delay-1" style="background:rgba(26,39,68,0.06);border-color:rgba(26,39,68,0.1);"><span class="tag-pill tag-blue">Kam poslat</span><h3 style="color:var(--navy);">Přímo Marušce</h3><p style="color:#4a5a7a;">Nejvtipnější, nejhezčí a nejoriginálnější fotku z dovolené posílejte rovnou Marušce — sbíráme je celé léto.</p></div>
+      <div class="promo-card reveal reveal-delay-2" style="background:rgba(26,39,68,0.06);border-color:rgba(26,39,68,0.1);"><span class="tag-pill tag-gold">Odměna</span><h3 style="color:var(--navy);">Pizza & promítání</h3><p style="color:#4a5a7a;">Po prázdninách nás za odměnu čeká pizza, cola, hudba a společné promítání. Nenechávejte foťáky v brašně!</p></div>
+    </div>
+    <div class="quote-section">
+      <div class="quote-mark" style="color:rgba(37,99,235,0.15);">"</div>
+      <p class="quote-text reveal">Kdo si z dovolené nepřinese ani jednu vtipnou fotku, jako by na ní ani nebyl.</p>
+      <p class="quote-attr reveal reveal-delay-1">— Motto fotosoutěže, vydání #04</p>
+    </div>
+  </div>
+</section>
+
+<section class="klok-hero">
+  <div class="klok-big-number">🏦</div>
+  <div class="klok-content">
+    <div>
+      <div class="section-label reveal" style="color:var(--sky);">Financování</div>
+      <h2 class="big-headline reveal reveal-delay-1">Rakouská bankovní<br><em>invaze uspěla</em></h2>
+      <p class="reveal reveal-delay-2" style="color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:24px;">V pátek u nás proběhla ostře sledovaná návštěva zástupců rakouské banky Sparkasse. Výsledek jednání je jasný — banka schválila a bude opět financovat náš další velký projekt!</p>
+      <div class="reveal reveal-delay-3">
+        <div class="klok-stat">Schváleno</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.85rem;margin-top:4px;">nové financování od Sparkasse</div>
+      </div>
+      <p class="reveal reveal-delay-4" style="color:rgba(255,255,255,0.5);font-size:0.9rem;margin-top:28px;font-style:italic;">Příprava byla extrémně náročná — obrovské DÍKY patří Nikol, Marušce a Ondrovi. Smekáme klobouček!</p>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div style="background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.25);border-radius:20px;padding:32px;text-align:center;">
+        <div style="font-size:4rem;margin-bottom:16px;">🏦</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:white;margin-bottom:8px;">Sparkasse</div>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.7;">Rakouský bankovní partner<br>Financování dalšího velkého projektu</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:linear-gradient(135deg,#1a2744 0%,#1e4080 100%);text-align:center;">
+  <div class="section-inner">
+    <div class="section-label reveal" style="justify-content:center;">Vinařská</div>
+    <h2 class="big-headline reveal reveal-delay-1" style="text-align:center;">Jdeme do toho<br><em>zostra a naplno</em></h2>
+    <p class="reveal reveal-delay-2" style="color:rgba(255,255,255,0.6);font-size:1rem;max-width:520px;margin:0 auto 36px;line-height:1.8;">Na Vinařské proběhlo velké setkání s makléři. Projekt se jim líbil a odnesli si jen samé pozitivní dojmy. Teď nás čeká hlavní fáze — na prodeji nebudeme šetřit nikoho!</p>
+    <div class="reveal reveal-delay-3"><span class="badge">🍷 &nbsp; Vinařská · Hlavní fáze prodeje</span></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-logo">JAKEŠ <span>GROUP</span></div>
+  <p>Newsletter #04 &middot; Léto 2026<br>Interní komunikace — pouze pro zaměstnance</p>
+  <div class="footer-sig">S láskou napsáno vaší M & N ✨</div>
+</footer>
+
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</div>
+
+<script>
+const prog=document.getElementById("prog");
+const backTop=document.getElementById("backTop");
+window.addEventListener("scroll",()=>{
+  const s=window.scrollY,t=document.body.scrollHeight-window.innerHeight;
+  prog.style.width=(s/t*100)+"%";
+  backTop.classList.toggle("show",s>400);
+});
+const reveals=document.querySelectorAll(".reveal");
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target);}});
+},{threshold:0.12});
+reveals.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
